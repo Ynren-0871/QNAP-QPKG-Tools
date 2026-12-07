@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.26 · 第 2 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;
+  }
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{
+    display:inline-block;min-width:74px;color:var(--muted);
+  }
+  .safe{color:var(--ok)}
+  .score{color:var(--warn);font-variant-numeric:tabular-nums}
+  footer{
+    margin-top:28px;color:var(--muted);font-size:.84rem;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  code{
+    background:#0c1220;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:.88em;color:#bcd4ff;word-break:break-all;
+  }
+  @media (max-width:600px){
+    h1{font-size:1.25rem}
+    .item{padding:14px}
+    .row .k{display:block;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MediaOrganizer · 每日优化预览 <span class="ver">v1.2.26</span></h1>
+  <div class="meta">第 2 天（D02）· 基准版本 1.2.24 · 迭代自 1.2.25 · 执行日期 2026-12-07</div>
+  <div class="meta">安装包：<code>MediaOrganizer_1.2.26_x86_64.qpkg</code></div>
+  <div class="meta">校验和 MD5：<code>7599156e81ee57f4aa024a55891afe96</code></div>
+  <div class="meta">当日追加：<strong>中英语言切换</strong> + <strong>科技感界面</strong>（用户点名 · 版本号不变）</div>
+</header>
+
+<div class="notice">
+  <b>⚠ 重要说明：</b>本页面为<strong>静态优化清单预览</strong>，仅供查看当日 12 条优化内容，
+  <strong>不会在浏览器内执行任何文件扫描、归类或复制操作</strong>。
+  浏览器沙箱无法进行本地文件扫描、EXIF 读取与批量复制；实际的归类功能请在
+  QNAP NAS 上安装对应 QPKG 后使用，或在 Windows 上运行桌面版程序。
+</div>
+
+<div class="summary">
+  <span class="chip">当日优化 <b>12</b> 条</span>
+  <span class="chip">候选评分 <b>20</b> 项 + 用户点名 <b>2</b> 条</span>
+  <span class="chip">核心功能改动 <b>0</b></span>
+  <span class="chip">构建断言 <b>全通过</b></span>
+  <span class="chip">守门校验 <b>102/102 + 77/77</b></span>
+  <span class="chip">英文态校验 <b>68/68</b></span>
+  <span class="chip">页面JS测试 <b>各 21/21</b></span>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O01</span> renderLog 错误明细 DOM 上限补齐 <span class="score">评分 8.8</span></h2>
+  <div class="row"><span class="k">简述：</span>后端推送的错误明细追加后同样限制 200 个 DOM 节点。</div>
+  <div class="row"><span class="k">目的：</span>补齐第 1 天只覆盖 appendLog 的缺口，防止长任务把页面撑爆。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">仅前端展示层节点管理，不改错误内容、后端上限、检查点或报告。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O02</span> 检查点提示 HTML 转义防注入 <span class="score">评分 8.6</span></h2>
+  <div class="row"><span class="k">简述：</span>续传提示中的路径与更新时间经 escHtml 转义后再写入页面。</div>
+  <div class="row"><span class="k">目的：</span>避免检查点内容里的 HTML 被当作标签解析，属安全修正。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">只做输出编码，覆盖五种危险字符；不触碰权限、数据或凭据。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O03</span> checkCheckpoint 异常静默容错 <span class="score">评分 8.2</span></h2>
+  <div class="row"><span class="k">简述：</span>检查点探测失败时隐藏提示，不再产生未处理的异步异常。</div>
+  <div class="row"><span class="k">目的：</span>网络抖动或服务重启时不污染控制台、不影响主流程。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">仅吞前端探测异常，不改请求 URL、参数或后端端点，不显示堆栈。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O04</span> start() 请求异常友好提示 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>启动请求连接失败时明确提示服务不可用。</div>
+  <div class="row"><span class="k">目的：</span>避免点击「开始整理」后毫无反应，用户无法判断原因。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">异常分支只显示固定文案，不暴露堆栈或路径；正常启动路径不变。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O05</span> 目录浏览空目录提示 <span class="score">评分 7.6</span></h2>
+  <div class="row"><span class="k">简述：</span>目录没有可显示子目录时给出明确说明。</div>
+  <div class="row"><span class="k">目的：</span>避免空列表被误认为加载失败或浏览功能坏了。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯前端固定文案提示，不改目录枚举、过滤与选择逻辑。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O06</span> 暂停期间不写零值采样 <span class="score">评分 7.4</span></h2>
+  <div class="row"><span class="k">简述：</span>暂停时不向速度曲线写入速度为 0 的采样点。</div>
+  <div class="row"><span class="k">目的：</span>避免长时间暂停把历史峰值压平，恢复后趋势仍清晰。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">只调整展示采样数组；不改任务计数、检查点落盘或复制行为。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O07</span> 报告写入失败可见提示 <span class="score">评分 7.2</span></h2>
+  <div class="row"><span class="k">简述：</span>归类报告写失败时写入一条用户可见提示。</div>
+  <div class="row"><span class="k">目的：</span>避免目标目录不可写时任务显示完成却没有任何提示。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">复用既有日志上限与前缀；不改报告内容、编码、路径或写盘时机。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O08</span> ETA 超过 1 小时显示小时 <span class="score">评分 6.8</span></h2>
+  <div class="row"><span class="k">简述：</span>预计剩余时间超过 3600 秒时改以小时显示。</div>
+  <div class="row"><span class="k">目的：</span>大库任务的 `1200.0min` 改为更易读的 `20.0h`。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯前端文案格式函数，不改数值与统计口径。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O09</span> 趋势图无障碍标签 <span class="score">评分 6.6</span></h2>
+  <div class="row"><span class="k">简述：</span>速度曲线 canvas 增加 role=img 与中文 aria-label。</div>
+  <div class="row"><span class="k">目的：</span>读屏用户可以知道曲线表示什么。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不含脚本、不发起请求、不影响绘制逻辑。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O10</span> 日志区 aria-live 播报 <span class="score">评分 6.4</span></h2>
+  <div class="row"><span class="k">简述：</span>日志容器增加 aria-live="polite" 属性。</div>
+  <div class="row"><span class="k">目的：</span>错误明细动态追加时读屏用户可感知。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态无障碍属性，不改日志内容、滚动与上限。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O11</span> 中英语言切换 <span class="score">用户点名</span></h2>
+  <div class="row"><span class="k">简述：</span>顶部 EN / 中 按钮切换界面语言，静态文案与动态提示同步英文化，偏好本地记忆。</div>
+  <div class="row"><span class="k">目的：</span>满足中英双语界面需求；覆盖续传提示、告警、按钮、统计等主要文案。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">默认中文；缺失 API 静默降级；分类键/状态值/后端原文一律不译；修复两处 t 遮蔽缺陷并补 68 项运行时校验。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D02-O12</span> 科技感界面美化 <span class="score">用户点名</span></h2>
+  <div class="row"><span class="k">简述：</span>升级为深空蓝黑 HUD 风格：细网格底纹、冷光晕、发丝高光、进度与主按钮辉光。</div>
+  <div class="row"><span class="k">目的：</span>界面更有科技感，同时不牺牲可读性与老内核兼容性。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 追加，零 DOM 改动、零动画、零外部资源；保留纯色降级，老内核不白屏不错位。</span></div>
+</div>
+
+<footer>
+  本页面为纯静态预览，零外部依赖，可在 Windows / 手机 / 平板 / 麒麟 / 苹果系统浏览器直接打开。<br>
+  实际归类功能请在 NAS（QPKG）或 Windows 桌面版中使用 —— 浏览器内不执行归类。
+</footer>
+
+</div>
+</body>
+</html>
