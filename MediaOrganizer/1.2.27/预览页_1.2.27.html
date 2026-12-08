@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.27 · 第 3 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;
+  }
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .tag.sec{background:#7b61ff}
+  .tag.brain{background:#e0669b}
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{
+    display:inline-block;min-width:74px;color:var(--muted);
+  }
+  .safe{color:var(--ok)}
+  .score{color:var(--warn);font-variant-numeric:tabular-nums}
+  footer{
+    margin-top:28px;color:var(--muted);font-size:.84rem;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  code{
+    background:#0c1220;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:.88em;color:#bcd4ff;word-break:break-all;
+  }
+  @media (max-width:600px){
+    h1{font-size:1.25rem}
+    .item{padding:14px}
+    .row .k{display:block;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MediaOrganizer · 每日优化预览 <span class="ver">v1.2.27</span></h1>
+  <div class="meta">第 3 天（D03）· 基准版本 1.2.24 · 迭代自 v1.2.26 · 执行日期 2026-12-08</div>
+  <div class="meta">安装包：<code>MediaOrganizer_1.2.27_x86_64.qpkg</code></div>
+  <div class="meta">校验和 MD5：<code>d4a76c72fc5fff7fe3a71e4b30e6140b</code></div>
+  <div class="meta">本日配比：美化 5 · 安全修补 3 · 脑洞功能 2</div>
+</header>
+
+<div class="notice">
+  <b>⚠ 重要说明：</b>本页面为<strong>静态优化清单预览</strong>，仅供查看当日 10 条优化内容，
+  <strong>不会在浏览器内执行任何文件扫描、归类或复制操作</strong>。
+  浏览器沙箱无法进行本地文件扫描、EXIF 读取与批量复制；实际的归类功能请在
+  QNAP NAS 上安装对应 QPKG 后使用，或在 Windows 上运行桌面版程序。
+</div>
+
+<div class="summary">
+  <span class="chip">当日优化 <b>10</b> 条</span>
+  <span class="chip">候选评分 <b>20</b> 项</span>
+  <span class="chip">核心功能改动 <b>0</b></span>
+  <span class="chip">构建断言 <b>全通过</b></span>
+  <span class="chip">守门校验 <b>59/59</b></span>
+  <span class="chip">页面JS测试 <b>两版通过</b></span>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D03-O01</span> 目录项 hover 左侧强调条 <span class="score">评分 8.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>目录浏览弹窗的目录项 hover 时增加左侧蓝色强调条。</div>
+  <div class="row"><span class="k">目的：</span>悬停时给出清晰的当前项视觉定位，提升目录选择可读性。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS box-shadow，不涉权限/数据/路径解析；不改列表数据与点击事件。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D03-O02</span> 统计卡片 hover 微抬升 <span class="score">评分 8.0 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>统计卡片 hover 时轻微上浮并加亮边框。</div>
+  <div class="row"><span class="k">目的：</span>强化数据卡片交互反馈，让统计区更具层次质感。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">仅 transform/box-shadow 视觉属性，0.15s 过渡无动画循环；不改统计数值计算。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D03-O03</span> 键盘焦点可见环 <span class="score">评分 8.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>为按钮、输入框、扩展名框增加 focus-visible 焦点环。</div>
+  <div class="row"><span class="k">目的：</span>键盘 Tab 导航时清楚看到聚焦控件，兼顾美观与无障碍。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS outline，仅键盘聚焦时生效；不改控件行为与只读锁定状态。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D03-O04</span> 日志错误行左边框 <span class="score">评分 7.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>日志区错误明细行增加左侧红色强调边框与内边距。</div>
+  <div class="row"><span class="k">目的：</span>错误行在日志中更醒目，便于快速定位失败原因。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 边框/内边距，不改错误文本、计数或 DOM 上限逻辑。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D03-O05</span> 滚动条美化 <span class="score">评分 7.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>日志区与目录列表滚动条统一为深色主题细滚动条。</div>
+  <div class="row"><span class="k">目的：</span>减少默认滚动条与整体深色风格的割裂感。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 伪元素样式，非 WebKit 内核自动忽略；不改滚动行为与内容。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D03-O06</span> POST 请求体 1MB 上限 <span class="score">评分 9.0 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>POST 请求体超过 1MB 时直接丢弃，防止超大 body 耗尽内存。</div>
+  <div class="row"><span class="k">目的：</span>缓解恶意/误报大 body 造成的可用性风险。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">1MB 远高于正常提交；超限空 body 被既有校验拦截，不进业务流程；鉴权/会话/路径权限不变。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D03-O07</span> 登录密码框限长 <span class="score">评分 8.0 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>登录密码输入框增加 maxlength="256" 限长。</div>
+  <div class="row"><span class="k">目的：</span>限制可输入字符长度，避免超长输入带来的异常与无意义计算。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性，不改密码校验/锁定策略/哈希算法；_qts_verify 逐字未变。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D03-O08</span> 安全响应头加固 <span class="score">评分 8.5 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>响应追加 COOP / CORP / Permissions-Policy 三项安全头。</div>
+  <div class="row"><span class="k">目的：</span>在既有安全头基础上纵深加固，隔离跨源引用与敏感特性授权。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯响应头追加，同源访问不受影响；仅禁用本应用不用的地理位置/麦克风/摄像头特性。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D03-O09</span> Ctrl+Enter 快捷开始 <span class="score">评分 8.0 · 脑洞</span></h2>
+  <div class="row"><span class="k">简述：</span>Ctrl / Cmd + Enter 一键开始整理。</div>
+  <div class="row"><span class="k">目的：</span>配置完成后键盘用户可直接快捷启动，提升操作效率。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">复用既有 start(false)（含必填/同路径校验），不绕过后端校验；按钮禁用态守卫防重复触发。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D03-O10</span> 标签标题实时进度 <span class="score">评分 7.5 · 脑洞</span></h2>
+  <div class="row"><span class="k">简述：</span>任务运行时标签页标题实时显示进度百分比，结束后恢复。</div>
+  <div class="row"><span class="k">目的：</span>多标签场景下切到别的页面也能从标签标题看到进度。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">仅写 document.title；全局变量仅 1 处声明无遮蔽；百分比由既有 pct 计算，不改任务状态。</span></div>
+</div>
+
+<footer>
+  本页面为纯静态预览，零外部依赖，可在 Windows / 手机 / 平板 / 麒麟 / 苹果系统浏览器直接打开。<br>
+  实际归类功能请在 NAS（QPKG）或 Windows 桌面版中使用 —— 浏览器内不执行归类。
+</footer>
+
+</div>
+</body>
+</html>
