@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.28 · 第 4 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;
+  }
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .tag.sec{background:#7b61ff}
+  .tag.brain{background:#e0669b}
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{
+    display:inline-block;min-width:74px;color:var(--muted);
+  }
+  .safe{color:var(--ok)}
+  .score{color:var(--warn);font-variant-numeric:tabular-nums}
+  footer{
+    margin-top:28px;color:var(--muted);font-size:.84rem;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  code{
+    background:#0c1220;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:.88em;color:#bcd4ff;word-break:break-all;
+  }
+  @media (max-width:600px){
+    h1{font-size:1.25rem}
+    .item{padding:14px}
+    .row .k{display:block;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MediaOrganizer · 每日优化预览 <span class="ver">v1.2.28</span></h1>
+  <div class="meta">第 4 天（D04）· 基准版本 1.2.24 · 迭代自 v1.2.27 · 执行日期 2026-12-09</div>
+  <div class="meta">安装包：<code>MediaOrganizer_1.2.28_x86_64.qpkg</code></div>
+  <div class="meta">校验和 MD5：<code>67c704e1c3c3caf144cfa985c4f9eb41</code></div>
+  <div class="meta">本日配比：美化 5 · 安全修补 3 · 脑洞功能 2</div>
+</header>
+
+<div class="notice">
+  <b>⚠ 重要说明：</b>本页面为<strong>静态优化清单预览</strong>，仅供查看当日 10 条优化内容，
+  <strong>不会在浏览器内执行任何文件扫描、归类或复制操作</strong>。
+  浏览器沙箱无法进行本地文件扫描、EXIF 读取与批量复制；实际的归类功能请在
+  QNAP NAS 上安装对应 QPKG 后使用，或在 Windows 上运行桌面版程序。
+</div>
+
+<div class="summary">
+  <span class="chip">当日优化 <b>10</b> 条</span>
+  <span class="chip">候选评分 <b>20</b> 项</span>
+  <span class="chip">核心功能改动 <b>0</b></span>
+  <span class="chip">构建断言 <b>全通过</b></span>
+  <span class="chip">守门校验 <b>97/97</b></span>
+  <span class="chip">页面JS测试 <b>两版通过</b></span>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D04-O01</span> 选中文本品牌态 <span class="score">评分 8.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>::selection 选中文本时用品牌蓝半透明底 + 白字，统一选中态。</div>
+  <div class="row"><span class="k">目的：</span>消除各浏览器默认系统蓝与深色主题割裂，选中日志/路径时视觉反馈一致。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS；另补独立 ::-webkit-selection 兜底行（禁止逗号合并）；硬编码 rgba 对比度约 10:1；iOS Safari 不呈现属平台降级、非 BUG。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D04-O02</span> 占位符配色统一 <span class="score">评分 8.0 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>输入框 placeholder 统一为 var(--muted) 并 opacity:1 压平跨浏览器差异。</div>
+  <div class="row"><span class="k">目的：</span>消除 WebKit / Firefox 默认占位色深浅不一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 伪元素；标准与 WebKit 前缀拆两条独立规则避免整条失效；不改输入值或提交逻辑。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D04-O03</span> 分区标题竖条装饰 <span class="score">评分 8.0 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>.card h2 左侧加 3px 品牌蓝圆角竖条，强化信息层级。</div>
+  <div class="row"><span class="k">目的：</span>让配置 / 进度 / 扩展名 / 日志分区更清晰，克制不加新母题。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">单冒号 :before 覆盖极老内核；核实伪元素两版均未占用、h2 非 flex/grid（故 B07 不启用）；content:"" 空串不进可访问名称。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D04-O04</span> 按钮按下反馈 <span class="score">评分 7.5 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>按钮 :active 且非禁用时轻微下沉 1px。</div>
+  <div class="row"><span class="k">目的：</span>补齐 hover / focus-visible / active 三态中的按压反馈。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">同规则 -webkit-transform + transform 双写兼容麒麟；核实按钮内无 absolute/fixed 浮层；:not(:disabled) 排除禁用态。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">D04-O05</span> 只读态统一 <span class="score">评分 8.0 · 美化</span></h2>
+  <div class="row"><span class="k">简述：</span>.input[readonly] 弱化，声明与既有 .extbox[readonly] 逐字一致。</div>
+  <div class="row"><span class="k">目的：</span>运行中源/目标路径锁定为只读文字时，与扩展名框呈现同一套只读语言。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">主理人裁定保留与既有 .extbox[readonly] 逐字一致的值（避免两种只读态）；readonly 仍可聚焦复制，不改 disabled / pointer-events:none。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D04-O06</span> 用户名框限长 <span class="score">评分 8.5 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>登录用户名输入框增加 maxlength="256" 限长。</div>
+  <div class="row"><span class="k">目的：</span>与 v1.2.27 密码框限长对齐，避免超长输入带来的异常与无意义计算。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性；不改 _qts_verify/_check_login 等鉴权函数、不改锁定策略；256 远超正常账号名长度。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D04-O07</span> 检查点数字插值转义 <span class="score">评分 9.0 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>续传提示里 ${r.done}/${r.total} 数字插值改用既有 escHtml() 输出编码（两版各 4 处）。</div>
+  <div class="row"><span class="k">目的：</span>补齐 v1.2.26 未覆盖的数字字段注入面，后端值万一被污染也不进 innerHTML。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯输出编码，数字显示不变；复用既有函数不新增全局变量；不触碰检查点解析/续传判定/复制流程。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D04-O08</span> 纵深防御响应头 <span class="score">评分 8.0 · 安全</span></h2>
+  <div class="row"><span class="k">简述：</span>响应追加 X-DNS-Prefetch-Control: off 与 X-Permitted-Cross-Domain-Policies: none。</div>
+  <div class="row"><span class="k">目的：</span>减少 DNS 预取侧信息外泄、禁止旧式跨域策略文件读取，持续纵深加固。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯响应头追加，与历史已加头不重复；关闭/禁止语义不影响同源访问与资源加载；未引入会阻断内联脚本的 CSP。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D04-O09</span> 快捷键无障碍标注 <span class="score">评分 8.0 · 脑洞</span></h2>
+  <div class="row"><span class="k">简述：</span>开始按钮增加 aria-keyshortcuts="Control+Enter Meta+Enter"。</div>
+  <div class="row"><span class="k">目的：</span>让屏幕阅读器可播报 v1.2.27 已有的 Ctrl/Cmd+Enter 快捷键，隐性能力显性化。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性零 JS/零 DOM；只向辅助技术声明既有快捷键，不改 onclick、禁用逻辑或任何校验。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D04-O10</span> 点遮罩关闭目录弹窗 <span class="score">评分 8.0 · 脑洞</span></h2>
+  <div class="row"><span class="k">简述：</span>点击目录弹窗遮罩空白处关闭弹窗，与已有 ESC 关闭互补。</div>
+  <div class="row"><span class="k">目的：</span>鼠标/触屏用户点弹窗外即可关闭，无需移到关闭按钮或键盘。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">加 mousedown/touchstart 守卫修复「弹窗内拖选、遮罩上松手」误关；仅内联属性、零 JS/零 DOM/零新 API；closeBrowse() 幂等。</span></div>
+</div>
+
+
+<div class="item" style="border-color:rgba(76,154,255,.5)">
+  <h2>UI 设计全栈专家团把关 · 主理人裁定</h2>
+  <div class="row">5 条美化经 Phase1 视觉方向 → Phase2 体验/无障碍 → Phase3 前端落地 → 主理人按源码实测汇编；专家仅产出结论、不改文件，落地由单一常量注入两版保证确定性。</div>
+  <div class="row"><span class="k">裁定 1：</span>源码实测 .card h2 非 flex/grid → B03 保留、B07 不启用，维持恰好 10 条。</div>
+  <div class="row"><span class="k">裁定 2：</span>B05 保留与既有 .extbox[readonly] 逐字一致的值；专家最终版 var(--bg)/var(--line)/var(--text) 会制造两种只读态，按硬约束优先否决。</div>
+  <div class="row"><span class="k">裁定 3：</span>实测 .mask 包含 .modal（父子），采纳 O10 的 mousedown/touchstart 守卫修复拖选误关，判据收紧为 !=='0'。</div>
+  <div class="row"><span class="k">裁定 4：</span>补独立 ::-webkit-selection 兜底行、B03 用单冒号 :before、B04 前缀/标准双写，均为零风险兼容性增强。</div>
+  <div class="row"><span class="k">硬约束：</span>伪元素禁逗号合并、属性级前缀双写安全；两版注入块逐字一致 + 命中面一致；守门 97/97 全通过。</div>
+  <div class="row"><span class="k">残留：</span>iOS Safari 上 B01 不呈现、B04 按压几乎不可见，属平台视觉降级非 BUG；O09 快捷键已带 disabled gate；O08 已核实零外部资源。</div>
+</div>
+
+<footer>
+  本页面为纯静态预览，零外部依赖，可在 Windows / 手机 / 平板 / 麒麟 / 苹果系统浏览器直接打开。<br>
+  实际归类功能请在 NAS（QPKG）或 Windows 桌面版中使用 —— 浏览器内不执行归类。
+</footer>
+
+</div>
+</body>
+</html>
