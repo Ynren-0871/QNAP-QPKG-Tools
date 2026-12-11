@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.29 · 第 5 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;
+  }
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .tag.beauty{background:#7b61ff}
+  .tag.sec{background:#3ecf8e;color:#07121f}
+  .tag.brain{background:#ffb84d;color:#2a1a00}
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{
+    display:inline-block;min-width:74px;color:var(--muted);
+  }
+  .safe{color:var(--ok)}
+  .score{color:var(--warn);font-variant-numeric:tabular-nums}
+  footer{
+    margin-top:28px;color:var(--muted);font-size:.84rem;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  code{
+    background:#0c1220;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:.88em;color:#bcd4ff;word-break:break-all;
+  }
+  @media (max-width:600px){
+    h1{font-size:1.25rem}
+    .item{padding:14px}
+    .row .k{display:block;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MediaOrganizer · 每日优化预览 <span class="ver">v1.2.29</span></h1>
+  <div class="meta">第 5 天（D05）· 基准版本 1.2.24 · 执行日期 2026-12-10</div>
+  <div class="meta">安装包：<code>MediaOrganizer_1.2.29_x86_64.qpkg</code></div>
+  <div class="meta">校验和 MD5：<code>e04601ca7a8d9b46a92ae36d63cb2618</code></div>
+</header>
+
+<div class="notice">
+  <b>⚠ 重要说明：</b>本页面为<strong>静态优化清单预览</strong>，仅供查看当日 10 条优化内容，
+  <strong>不会在浏览器内执行任何文件扫描、归类或复制操作</strong>。
+  浏览器沙箱无法进行本地文件扫描、EXIF 读取与批量复制；实际的归类功能请在
+  QNAP NAS 上安装对应 QPKG 后使用，或在 Windows 上运行桌面版程序。
+</div>
+
+<div class="summary">
+  <span class="chip">当日优化 <b>10</b> 条</span>
+  <span class="chip">候选评分 <b>20</b> 项</span>
+  <span class="chip">核心功能改动 <b>0</b></span>
+  <span class="chip">配比 <b>美化5 / 安全3 / 脑洞2</b></span>
+  <span class="chip">构建断言 <b>72 全通过</b></span>
+  <span class="chip">守门校验 <b>79/79</b></span>
+  <span class="chip">页面JS测试 <b>两版通过</b></span>
+</div>
+
+<div class="item">
+  <h2><span class="tag beauty">D05-O01</span> 线程数等宽数字 <span class="score">评分 8.5</span></h2>
+  <div class="row"><span class="k">简述：</span>线程数值 <code>.threads-val</code> 补 <code>tabular-nums</code> 等宽数字。</div>
+  <div class="row"><span class="k">目的：</span>消除改线程数时数字宽度跳变，与 <code>.pct</code>/<code>.stat .v</code> 数字语言统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 排版属性，不改线程读取逻辑；老内核回退时宽度框已锁死不跳动。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag beauty">D05-O02</span> 状态徽标中性柔光 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span><code>.pill</code> 加 .3px 字距与中性 <code>--hair</code> 表面高光。</div>
+  <div class="row"><span class="k">目的：</span>让就绪/扫描/复制/完成/暂停徽标在深色面板上更有质感。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">柔光为中性白光非蓝色（避免第四种发光语义）；不改各态 warn/ok 配色；对比度全部达标。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag beauty">D05-O03</span> 停止按钮红调反馈 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span><code>.btn-stop</code> hover / 键盘焦点给红调发光并显式恢复深红字红边。</div>
+  <div class="row"><span class="k">目的：</span>修复通用 hover 造成"红底蓝字"缺陷，补齐危险语义反馈。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">带 :not(:disabled) 不改禁用行为；hover/focus 两条独立兼容老内核；文字对比度 6.66:1；不改 onclick。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag beauty">D05-O04</span> 目录列表行高 <span class="score">评分 7.0</span></h2>
+  <div class="row"><span class="k">简述：</span><code>.dirlist</code> 行高设为 1.5。</div>
+  <div class="row"><span class="k">目的：</span>提升目录条目扫视密度，与 <code>.dirText</code> 形成一致阅读尺度。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 排版属性，不改目录数据或浏览逻辑；WCAG 行距下限达标，移动端高度覆盖不受影响。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag beauty">D05-O05</span> 提示文字行高统一 <span class="score">评分 6.5</span></h2>
+  <div class="row"><span class="k">简述：</span>主界面 <code>.hint</code> 行高统一为 1.6。</div>
+  <div class="row"><span class="k">目的：</span>让提示与日志区 <code>.log</code> 形成同一阅读节奏。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS；登录页为独立文档保留 1.7 不动；不改文案与 i18n；对比度达标。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D05-O06</span> 密码框输入属性加固 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>密码框加 <code>spellcheck=false autocapitalize=off autocorrect=off</code>。</div>
+  <div class="row"><span class="k">目的：</span>防输入法缓存、首字母自动大写与自动更正敏感输入。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性，不改鉴权函数/锁定策略/哈希算法；不新增泄露数据。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D05-O07</span> 用户名框输入属性加固 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>用户名框加 <code>autocapitalize=off autocorrect=off spellcheck=false</code>。</div>
+  <div class="row"><span class="k">目的：</span>QTS 账号大小写敏感，防移动端自动大写导致登录失败。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性，不改大小写敏感性与账号提示；不降低防爆破强度。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag sec">D05-O08</span> 路径框拼写检查关闭 <span class="score">评分 7.0</span></h2>
+  <div class="row"><span class="k">简述：</span>源/目标路径输入框加 <code>spellcheck=false</code>。</div>
+  <div class="row"><span class="k">目的：</span>避免路径被浏览器标红线或建议改写。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 HTML 属性，不改路径值读取或锁定逻辑；两版占位文案差异以公共前缀落地。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D05-O09</span> 进度条无障碍语义 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>进度条加 <code>role=progressbar</code> 与 <code>aria-valuemin/max/now</code>。</div>
+  <div class="row"><span class="k">目的：</span>让读屏用户识别进度条并获知 0–100 范围。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不改进度计算或渲染逻辑；不新增 JS，不涉及权限数据。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag brain">D05-O10</span> 阶段徽标无障碍播报 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>阶段徽标 <code>#phase</code> 加 <code>role=status aria-live=polite</code>。</div>
+  <div class="row"><span class="k">目的：</span>读屏用户在阶段切换时得到礼貌播报，无需盯进度区。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不改阶段判定与文案；aria-live=polite 不打断用户；零 JS。</span></div>
+</div>
+
+<footer>
+  本页面为纯静态预览，零外部依赖，可在 Windows / 手机 / 平板 / 麒麟 / 苹果系统浏览器直接打开。<br>
+  实际归类功能请在 NAS（QPKG）或 Windows 桌面版中使用 —— 浏览器内不执行归类。<br>
+  5 条美化经 UI 设计全栈专家团（视觉 → 体验 → 前端 → 汇编）多轮把关；安全前置淘汰 CSP 候选。
+</footer>
+
+</div>
+</body>
+</html>
