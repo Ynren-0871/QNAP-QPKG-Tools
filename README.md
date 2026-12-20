@@ -30,6 +30,7 @@ MediaOrganizer/
 | 1.2.28 | 2026-12-09 | 第 4 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：::selection 选中态、占位符统一、标题竖条、按压反馈、只读态统一；用户名限长、检查点数字转义、两个纵深防御响应头；快捷键无障碍标注、点遮罩关闭弹窗（防拖选误关）；UI 专家团把关 + 主理人源码裁定，核心未改 | [下载](MediaOrganizer/1.2.28/MediaOrganizer_1.2.28_x86_64.qpkg) |
 | 1.2.29 | 2026-12-10 | 第 5 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：表格数值等宽字体、徽标柔光、停止按钮红调反馈、目录行高、提示行高；密码/用户名/路径框 HTML 属性加固；进度条与阶段徽标无障碍实时播报；UI 专家团把关，核心未改 | [下载](MediaOrganizer/1.2.29/MediaOrganizer_1.2.29_x86_64.qpkg) |
 | 1.2.34 | 2026-12-17 | 第二轮第 3 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：顶部语言/停止/告警/弹窗按钮字距与 range 手型光标；主路径框 autocomplete 与输入法加固、X-XSS-Protection:0 响应头；日志 aria-atomic 与统计区 role=group 无障碍增强；1.2.24 核心未改，build_qpkg 72 断言/check_sync 35/35/自建验证 64/64 全过 | [下载](MediaOrganizer/1.2.34/MediaOrganizer_1.2.34_x86_64.qpkg) |
+| 1.2.37 | 2026-12-20 | 第二轮第 6 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：`#extHint`/`#btnStart`/`.pill.done`/`.warn-act`/`.extarrow` 字距；登录表单 accept-charset=UTF-8、三路径框与登录框 enterkeyhint 输入法加固；空间告警 aria-atomic、弹窗区 role=group 无障碍增强；1.2.24 核心未改，build_qpkg 72 断言/check_sync 35/35/自建验证 64/64 全过；真机热部署端到端 17/17 + 新指纹 8/8 通过 | [下载](MediaOrganizer/1.2.37/MediaOrganizer_1.2.37_x86_64.qpkg) |
 
 ### 1.2.26 校验和
 
@@ -60,6 +61,12 @@ MediaOrganizer/
 - 文件：`MediaOrganizer_1.2.34_x86_64.qpkg`
 - 大小：33,863,940 字节
 - MD5：`68534dc715689d43c4517611fb651c99`
+
+### 1.2.37 校验和
+
+- 文件：`MediaOrganizer_1.2.37_x86_64.qpkg`
+- 大小：33,864,178 字节
+- MD5：`fececc153f57e1d5ca27bb6f2e607475`
 
 ## 安装方式（QNAP QTS）
 

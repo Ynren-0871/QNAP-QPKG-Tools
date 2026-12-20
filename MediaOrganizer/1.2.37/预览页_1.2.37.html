@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.37 · 第二轮第 6 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;
+  }
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{
+    display:inline-block;min-width:74px;color:var(--muted);
+  }
+  .safe{color:var(--ok)}
+  .score{color:var(--warn);font-variant-numeric:tabular-nums}
+  footer{
+    margin-top:28px;color:var(--muted);font-size:.84rem;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  code{
+    background:#0c1220;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:.88em;color:#bcd4ff;word-break:break-all;
+  }
+  @media (max-width:600px){
+    h1{font-size:1.25rem}
+    .item{padding:14px}
+    .row .k{display:block;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MediaOrganizer · 第二轮优化预览 <span class="ver">v1.2.37</span></h1>
+  <div class="meta">第二轮第 6 天（DR06）· 铁律锚点 1.2.24 · 本轮起点 1.2.31 · 执行日期 2026-12-20</div>
+  <div class="meta">安装包：<code>MediaOrganizer_1.2.37_x86_64.qpkg</code></div>
+  <div class="meta">校验和 MD5：<code>fececc153f57e1d5ca27bb6f2e607475</code></div>
+</header>
+
+<div class="notice">
+  <b>⚠ 重要说明：</b>本页面为<strong>静态优化清单预览</strong>，仅供查看当日 10 条优化内容，
+  <strong>不会在浏览器内执行任何文件扫描、归类或复制操作</strong>。
+  浏览器沙箱无法进行本地文件扫描、EXIF 读取与批量复制；实际的归类功能请在
+  QNAP NAS 上安装对应 QPKG 后使用，或在 Windows 上运行桌面版程序。
+</div>
+
+<div class="summary">
+  <span class="chip">当日优化 <b>10</b> 条</span>
+  <span class="chip">候选评分 <b>20</b> 项</span>
+  <span class="chip">配比 <b>5 美化 / 3 安全 / 2 脑洞</b></span>
+  <span class="chip">核心功能改动 <b>0</b></span>
+  <span class="chip">构建断言 <b>72/72</b></span>
+  <span class="chip">守门校验 <b>35/35</b></span>
+  <span class="chip">自建验证 <b>64/64</b></span>
+  <span class="chip">包内嵌验证 <b>12/12</b></span>
+  <span class="chip">页面JS测试 <b>两版通过</b></span>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O01</span> 扩展名说明字距统一 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `#extHint` 增加字距 .2px。</div>
+  <div class="row"><span class="k">目的：</span>扩展名配置说明文字与整体字距体系统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 字距，零颜色 / 零 DOM / 零 JS / 零外部依赖，两版各 1 处 id=extHint，不改任何文案内容。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O02</span> 开始按钮字距统一 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `#btnStart` 增加字距 .2px。</div>
+  <div class="row"><span class="k">目的：</span>开始整理按钮此前无独立字距，与主按钮族字距统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 字距，零颜色 / 零 DOM / 零 JS / 零外部依赖，不改 `start()` 行为，两版各 1 处 id=btnStart。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O03</span> 完成徽标字距统一 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `.pill.done` 增加字距 .2px。</div>
+  <div class="row"><span class="k">目的：</span>完成态徽标与阶段徽标 `.pill` 字距体系统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 字距，仅补充字距，不覆盖既有 color / border-color（完成态绿色语义不变）；零 DOM / 零 JS。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O04</span> 告警操作区字距统一 <span class="score">评分 7.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `.warn-act` 增加字距 .2px。</div>
+  <div class="row"><span class="k">目的：</span>告警操作区文字与按钮族字距统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 字距，零颜色 / 零 DOM / 零 JS / 零外部依赖，不改告警继续按钮交互，两版各 1 处 class=warn-act。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O05</span> 折叠箭头字距统一 <span class="score">评分 7.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `.extarrow` 增加字距 .2px。</div>
+  <div class="row"><span class="k">目的：</span>折叠箭头装饰字符与徽标字距统一。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯 CSS 字距，零颜色 / 零 DOM / 零 JS / 零外部依赖，不改 `toggleExt()` 折叠行为，两版各 1 处 class=extarrow。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O06</span> 登录表单编码明确化 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `#loginForm` 显式增加 `accept-charset=UTF-8`。</div>
+  <div class="row"><span class="k">目的：</span>明确表单提交编码，防无 JS 回退场景下浏览器按本地默认编码提交导致凭据乱码或解析歧义。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不改变 `doLogin()` 的 `preventDefault()` 行为；仅影响无 JS 回退编码语义，两版各 1 处。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O07</span> 路径框回车语义明确 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>为 3 个路径框（source / target / bPath）增加 `enterkeyhint=done`。</div>
+  <div class="row"><span class="k">目的：</span>明确软键盘回车键为「完成」语义，防移动端误提交或换行导致路径输入被误改。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不改输入值 / 后端解析 / 无兜底规则；三个路径框两版各 1 处，无网络请求。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O08</span> 登录框回车语义明确 <span class="score">评分 7.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为登录框（user=next / pass=go）增加 `enterkeyhint`。</div>
+  <div class="row"><span class="k">目的：</span>明确登录流程软键盘回车行为（用户名→下一项、密码→前往），防移动端误操作。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态属性，不改值读取 / 鉴权逻辑；两版 user / pass 各 1 处，无数据外发。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O09</span> 空间告警整段播报 <span class="score">评分 8.0</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `#spaceWarn` 增加 `aria-atomic=true`。</div>
+  <div class="row"><span class="k">目的：</span>空间不足告警变化时读屏整段播报，避免只读出局部增量而漏读完整告警。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态 ARIA 属性，零 DOM / 零 JS；不改 `renderStatus()` 告警逻辑，两版各 1 处。</span></div>
+</div>
+
+<div class="item">
+  <h2><span class="tag">DR06-O10</span> 弹窗按钮区语义归组 <span class="score">评分 7.5</span></h2>
+  <div class="row"><span class="k">简述：</span>为 `.modal-foot` 增加 `role=group`。</div>
+  <div class="row"><span class="k">目的：</span>把浏览弹窗底部按钮区声明为语义分组，与统计区 / 图例区 `role=group` 体系一致。</div>
+  <div class="row"><span class="k">安全：</span><span class="safe">纯静态 ARIA 属性，零 DOM / 零 JS；与 `.legend` / `.stats role=group` 同类但作用于不同元素，不改渲染。</span></div>
+</div>
+
+<footer>
+  本页面为纯静态预览，零外部依赖，可在 Windows / 手机 / 平板 / 麒麟 / 苹果系统浏览器直接打开。<br>
+  实际归类功能请在 NAS（QPKG）或 Windows 桌面版中使用 —— 浏览器内不执行归类。
+</footer>
+
+</div>
+</body>
+</html>
