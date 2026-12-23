@@ -32,6 +32,7 @@ MediaOrganizer/
 | 1.2.34 | 2026-12-17 | 第二轮第 3 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：顶部语言/停止/告警/弹窗按钮字距与 range 手型光标；主路径框 autocomplete 与输入法加固、X-XSS-Protection:0 响应头；日志 aria-atomic 与统计区 role=group 无障碍增强；1.2.24 核心未改，build_qpkg 72 断言/check_sync 35/35/自建验证 64/64 全过 | [下载](MediaOrganizer/1.2.34/MediaOrganizer_1.2.34_x86_64.qpkg) |
 | 1.2.37 | 2026-12-20 | 第二轮第 6 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：`#extHint`/`#btnStart`/`.pill.done`/`.warn-act`/`.extarrow` 字距；登录表单 accept-charset=UTF-8、三路径框与登录框 enterkeyhint 输入法加固；空间告警 aria-atomic、弹窗区 role=group 无障碍增强；1.2.24 核心未改，build_qpkg 72 断言/check_sync 35/35/自建验证 64/64 全过；真机热部署端到端 17/17 + 新指纹 8/8 通过 | [下载](MediaOrganizer/1.2.37/MediaOrganizer_1.2.37_x86_64.qpkg) |
 | 1.2.40 | 2026-12-23 | 腾讯设计 Ardot 设计令牌体系与三端响应式升级：颜色/圆角/字体/间距令牌与旧变量别名；顶部品牌栏与规则上下文条；桌面双栏、平板单栏 768px、手机紧凑单栏断点；扩展名两列卡片网格、SVG 图标与归档结构预览；焦点环、双语 DOM 保留、速度曲线容错；1.2.24 核心未改 | [下载](MediaOrganizer/1.2.40/MediaOrganizer_1.2.40_x86_64.qpkg) |
+| 1.2.41 | 2026-12-24 | 第三轮第 1 天 10 项优化（5 美化 / 3 安全 / 2 脑洞）：Ardot 间距令牌与三端触控舒适度、Permissions-Policy 收紧与登录表单加固、减少动效与触屏 hover 适配；并入归档权限修复（0777 显式设置，覆盖新建目录/复制文件/检查点/报告/目标根）；1.2.24 核心未改，build_qpkg 断言/check_sync 35/35/e2e 17/17/真机权限探针全过 | [下载](MediaOrganizer/1.2.41/MediaOrganizer_1.2.41_x86_64.qpkg) |
 
 ### 1.2.26 校验和
 
@@ -74,6 +75,12 @@ MediaOrganizer/
 - 文件：`MediaOrganizer_1.2.40_x86_64.qpkg`
 - 大小：33,867,252 字节
 - MD5：`8e30ff4237c4ffa2d9eeb918181d8c17`
+
+### 1.2.41 校验和
+
+- 文件：`MediaOrganizer_1.2.41_x86_64.qpkg`（含归档权限修复热补丁）
+- 大小：33,867,962 字节
+- MD5：`cd7505fc4b6525c038c2fd717fb54c1f`
 
 ## 安装方式（QNAP QTS）
 

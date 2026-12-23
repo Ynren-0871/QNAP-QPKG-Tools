@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.41 · 第三轮第 1 天</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#181f2e; --card2:#1e2740; --line:#2b3550;
+    --fg:#e8edf7; --muted:#9fb0d0; --accent:#4c9aff; --ok:#3ecf8e; --warn:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",
+      "Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1b2a4a,#16223c); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.45);
+    color:#ffd699; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .notice b{color:#ffcf85}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.08rem;color:var(--fg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{display:inline-block;min-width:74px;color:var(--muted)}
+  .safe{color:var(--ok)}
+  footer{
+    color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);
+    padding-top:16px;margin-top:28px;
+  }
+  @media (max-width:640px){
+    body{padding:14px 10px 40px}
+    header{padding:16px}
+    .item{padding:14px}
+    .row .k{min-width:0;display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>MediaOrganizer <span class="ver">1.2.41</span> 优化预览 · 第三轮第 1 天</h1>
+    <div class="meta">日期：2026-12-23 · 基线：v1.2.40 · 铁律锚点：1.2.24 核心不变</div>
+    <div class="meta">安装包：MediaOrganizer_1.2.41_x86_64.qpkg · 33,867,962 B · MD5 cd7505fc4b6525c038c2fd717fb54c1f · 含 2026-12-24 归档权限修复</div>
+  </header>
+
+  <div class="notice">
+    <b>说明：</b>本页为静态说明文档，仅供查看改动内容，不在浏览器内执行文件扫描、归类或复制操作。
+  </div>
+
+  <div class="summary">
+    <span class="chip">配比 <b>美化 5 / 安全 3 / 脑洞 2</b></span>
+    <span class="chip">设计规范 <b>Ardot 令牌与自动布局</b></span>
+    <span class="chip">三端 <b>手机 / 平板 / 电脑</b></span>
+    <span class="chip">验证 <b>60/60 + 35/35</b></span>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O01</span>五级间距令牌（美化）</h2>
+    <div class="row"><span class="k">改动</span>登录页与主界面新增 `--space-1` 至 `--space-5`，对应 8 / 12 / 16 / 24 / 32px。</div>
+    <div class="row"><span class="k">目的</span>把反复出现的间距值集中为设计变量，与 Ardot 变量体系保持一致。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">纯 CSS 变量，零 DOM / 零 JS</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O02</span>平板卡片内边距令牌化（美化）</h2>
+    <div class="row"><span class="k">改动</span>641–1024px 断点下 `.card` 内边距由 20px 改为 `var(--space-4)`（24px）。</div>
+    <div class="row"><span class="k">目的</span>平板单栏居中布局的留白纳入统一令牌体系。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">仅一处 CSS 数值替换</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O03</span>手机顶栏按钮触控尺寸（美化）</h2>
+    <div class="row"><span class="k">改动</span>手机端顶栏按钮高度 30px→36px、字号 11px→12px、左右内边距 10px→12px。</div>
+    <div class="row"><span class="k">目的</span>提升语言切换与退出登录按钮的触控舒适度，保持 56px 顶栏不溢出。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">不改按钮事件与登录态</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O04</span>手机外边距令牌化（美化）</h2>
+    <div class="row"><span class="k">改动</span>手机端 `.wrap` 的 16px 边距与 12px 卡片间距改用空间令牌。</div>
+    <div class="row"><span class="k">目的</span>消除硬编码间距，数值与视觉保持不变。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">等价替换</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O05</span>弹窗底部按钮最小高度（美化）</h2>
+    <div class="row"><span class="k">改动</span>手机端 `.modal-foot button` 增加 `min-height:44px`。</div>
+    <div class="row"><span class="k">目的</span>为目录浏览弹窗的确定与取消提供触屏友好点击高度。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">仅 CSS 最小高度</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O06</span>收紧 Permissions-Policy（安全）</h2>
+    <div class="row"><span class="k">改动</span>追加禁用 midi、payment、usb、serial、accelerometer、gyroscope。</div>
+    <div class="row"><span class="k">目的</span>降低本地工具不需要的浏览器能力暴露面。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">两版源码相关 API 出现次数均为 0</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O07</span>登录表单来源策略（安全）</h2>
+    <div class="row"><span class="k">改动</span>`<form id="loginForm">` 增加 `referrerpolicy="no-referrer"`。</div>
+    <div class="row"><span class="k">目的</span>与响应头形成纵深防御，登录请求不携带来源信息。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">不改登录接口与鉴权流程</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O08</span>登录表单自动填充加固（安全）</h2>
+    <div class="row"><span class="k">改动</span>`<form id="loginForm">` 增加 `autocomplete="off"`。</div>
+    <div class="row"><span class="k">目的</span>降低共享 NAS 环境下自动填充账号密码的暴露面；字段级 token 保持不变。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">HTML 属性加固</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O09</span>尊重减少动效偏好（脑洞）</h2>
+    <div class="row"><span class="k">改动</span>新增 `@media (prefers-reduced-motion: reduce)` 关闭过渡与按压位移。</div>
+    <div class="row"><span class="k">目的</span>为动效敏感用户提供安静的操作界面。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">零 DOM / 零 JS</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">O10</span>触屏端抑制粘性 hover（脑洞）</h2>
+    <div class="row"><span class="k">改动</span>新增 `@media (hover:none)`，抑制顶栏按钮与目录行的 hover 残留。</div>
+    <div class="row"><span class="k">目的</span>消除手机、平板触控后 hover 态不消失造成的视觉误判。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">主操作与危险按钮 hover 规则未被覆盖</span></div>
+  </div>
+
+  <footer>
+    本次优化没有改动 1.2.24 核心功能，已做安全前置评估。所有历史版本均保留并存；实际归类由 NAS 上的 MediaOrganizer 应用执行。
+  </footer>
+</div>
+</body>
+</html>
