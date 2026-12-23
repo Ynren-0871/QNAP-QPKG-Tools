@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaOrganizer 优化预览 · 1.2.40 · Ardot 设计令牌与三端响应式</title>
+<style>
+  :root{
+    --bg:#0F1214; --card:#171C21; --card2:#21242E; --line:#2B303B;
+    --fg:#E5E8F0; --primary:#FAFAFA; --muted:#99A3B2;
+    --accent:#4D99FF; --soft:#1A2B45; --ok:#3DCF8F; --warn:#FFC757;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.65; padding:20px 14px 60px;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+  header{
+    background:linear-gradient(135deg,#1A2B45,#14171F); border:1px solid var(--line);
+    border-radius:16px; padding:22px 20px; margin-bottom:18px;
+  }
+  h1{margin:0 0 6px;font-size:1.5rem;color:var(--primary)}
+  .ver{color:var(--accent);font-weight:700}
+  .meta{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .notice{
+    background:rgba(255,199,87,.10); border:1px solid rgba(255,199,87,.45);
+    color:#FFD98A; border-radius:12px; padding:12px 14px; margin:14px 0 22px;
+    font-size:.95rem;
+  }
+  .summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.86rem;color:var(--muted)
+  }
+  .chip b{color:var(--ok)}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .item h2{
+    margin:0 0 8px;font-size:1.06rem;color:var(--primary);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent);color:#07121F;font-size:.72rem;font-weight:700;
+    padding:2px 9px;border-radius:6px;letter-spacing:.5px;
+  }
+  .row{margin:5px 0;font-size:.94rem}
+  .row .k{display:inline-block;min-width:74px;color:var(--muted)}
+  .safe{color:var(--ok)}
+  footer{
+    color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);
+    padding-top:16px;margin-top:28px;
+  }
+  @media (max-width:640px){
+    body{padding:14px 10px 40px}
+    header{padding:16px}
+    .item{padding:14px}
+    .row .k{min-width:0;display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>MediaOrganizer <span class="ver">1.2.40</span> 优化预览</h1>
+    <div class="meta">发布日期：2026-12-23 · 基线 v1.2.38 · Ardot 设计令牌与三端响应式升级</div>
+    <div class="meta">安装包：MediaOrganizer_1.2.40_x86_64.qpkg · 33,867,252 B · MD5 8e30ff4237c4ffa2d9eeb918181d8c17</div>
+  </header>
+
+  <div class="notice">
+    <b>说明：</b>本页为静态说明文档，仅供查看改动内容，不在浏览器内执行文件扫描、归类或复制操作。
+  </div>
+
+  <div class="summary">
+    <span class="chip">设计令牌 <b>颜色 / 圆角 / 字体 / 间距</b></span>
+    <span class="chip">三端断点 <b>电脑 / 平板 / 手机</b></span>
+    <span class="chip">核心锚点 <b>1.2.24 不变</b></span>
+    <span class="chip">安装配置 <b>Status = complete</b></span>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">01</span>设计令牌体系</h2>
+    <div class="row"><span class="k">范围</span>登录页与主界面统一定义背景、文字、边框、强调色、状态色、圆角与字体令牌，并保留旧变量别名。</div>
+    <div class="row"><span class="k">依据</span>Ardot 设计变量文档中的颜色、数值、字符串、布尔令牌及 8/16/24/32 间距体系。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">纯 CSS 令牌与兼容别名，零核心逻辑改动</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">02</span>顶部应用栏与上下文条</h2>
+    <div class="row"><span class="k">范围</span>新增品牌顶栏与归档规则说明条，登录标题改用内联 SVG 品牌图标。</div>
+    <div class="row"><span class="k">目的</span>将品牌识别与业务规则提示与配置内容分离，减少首屏拥挤。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">静态结构，中英文双语同步</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">03</span>桌面双栏与卡片分区</h2>
+    <div class="row"><span class="k">范围</span>电脑端采用双独立列，配置与日志在左列，进度与归档结构预览在右列。</div>
+    <div class="row"><span class="k">目的</span>消除单列行高联动产生的空白，提高宽屏信息密度。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">CSS Grid，minmax(0, …) 防止子项溢出</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">04</span>三端响应式断点</h2>
+    <div class="row"><span class="k">电脑</span>≥1025px：双栏布局，32px 外边距与 24px 列间距。</div>
+    <div class="row"><span class="k">平板</span>641–1024px：单栏居中，内容宽度上限 768px，规则说明允许换行。</div>
+    <div class="row"><span class="k">手机</span>≤640px：单栏紧凑，16px 外边距、12px 卡片间距，按钮与统计卡两列网格，弹窗限高可滚动。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">依据 Ardot 约束与自动布局原则，零外部依赖</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">05</span>表单、扩展名与无障碍细节</h2>
+    <div class="row"><span class="k">范围</span>标签置于控件上方；扩展名两列卡片网格、SVG 折叠箭头；统一焦点环与按压反馈；多语言切换保留 SVG 子节点。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">不改归类规则、不改检查点、不改 HTTP 接口</span></div>
+  </div>
+
+  <div class="item">
+    <h2><span class="tag">06</span>图表与速度曲线容错</h2>
+    <div class="row"><span class="k">范围</span>仅当画布尺寸变化时才重设分辨率，增加四边内边距与空数据提示文案。</div>
+    <div class="row"><span class="k">校验</span><span class="safe">纯前端渲染容错，不涉及文件处理逻辑</span></div>
+  </div>
+
+  <footer>
+    所有历史版本均保留并存；实际归类由 NAS 上的 MediaOrganizer 应用执行。
+  </footer>
+</div>
+</body>
+</html>
